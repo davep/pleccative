@@ -7,17 +7,20 @@ from __future__ import annotations
 ##############################################################################
 # Python imports.
 from enum import Enum, IntEnum
-from typing import Final, Self, overload
+from typing import Final, Literal, Self, overload
 
 
 ##############################################################################
 class _Unset(Enum):
     """Sentinel type for omitted optional arguments."""
 
-    TOKEN = 0
+    UNSET = "<UNSET>"
+    """A sentinel value indicating that an optional argument was not provided."""
 
 
-_UNSET: Final = _Unset.TOKEN
+##############################################################################
+_UNSET: Final[_Unset] = _Unset.UNSET
+"""A sentinel value indicating that an optional argument was not provided."""
 
 
 ##############################################################################
@@ -87,7 +90,7 @@ class Pleccative:
     def __init__(
         self,
         magnitude: float | str = 0.0,
-        sign: Sign | str | _Unset = _UNSET,
+        sign: Sign | str | Literal[_Unset.UNSET] = _UNSET,
     ) -> None:
         """Initialise a pleccative number from a value, or a magnitude and sign.
 
