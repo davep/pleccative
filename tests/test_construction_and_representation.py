@@ -420,14 +420,35 @@ def test_ordering_not_supported(op: Callable[[Any, Any], bool]) -> None:
 
 
 ##############################################################################
-def test_hashing_basics_and_positive_real_consistency() -> None:
-    """Equal pleccatives, zero, and positive reals should share consistent hashes."""
-    assert hash(Pleccative(0)) == hash(0) == hash(0.0)
-    assert hash(Pleccative(0, "-")) == hash(Pleccative(0, "|"))
-    assert hash(Pleccative(5, "+")) == hash(5) == hash(5.0)
-    assert hash(Pleccative(2.5, "+")) == hash(2.5)
-    assert hash(Pleccative(4, "|")) == hash(Pleccative(4.0, Sign.PLECCATIVE))
+@pytest.mark.parametrize(
+    ("a", "b"),
+    [
+        (Pleccative(0), Pleccative(0.0)),
+        (Pleccative(0, "+"), Pleccative(0, "-")),
+        (Pleccative(0, "-"), Pleccative(0, "|")),
+        (Pleccative(5, "+"), Pleccative(5.0, Sign.POSITIVE)),
+        (Pleccative(5, "-"), Pleccative(5.0, Sign.NEGATIVE)),
+        (Pleccative(4, "|"), Pleccative(4.0, Sign.PLECCATIVE)),
+    ],
+)
+def test_hash_equal_pleccatives(a: Pleccative, b: Pleccative) -> None:
+    """Equal Pleccative instances should produce identical hashes."""
+    assert a == b
+    assert hash(a) == hash(b)
 
+
+##############################################################################
+@pytest.mark.parametrize("real", [0, 0.0, -0.0, 1, 5, 5.0, 2.5, -1, -5, -5.0, -2.5])
+def test_hash_consistent_with_reals(real: int | float) -> None:
+    """A Pleccative equal to a real number should share its hash."""
+    plec = Pleccative(real)
+    assert plec == real
+    assert hash(plec) == hash(real)
+
+
+##############################################################################
+def test_set_deduplication_with_reals() -> None:
+    """Sets should deduplicate equal reals and keep distinct signs separate."""
     assert (
         len(
             {
@@ -436,32 +457,37 @@ def test_hashing_basics_and_positive_real_consistency() -> None:
                 Pleccative(5, "+"),
                 5,
                 Pleccative(5, "-"),
+                -5,
                 Pleccative(5, "|"),
             }
         )
         == 4
     )
 
-    mapping: dict[Pleccative | int, str] = {
+
+##############################################################################
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [
+        (Pleccative(5, "+"), "pos"),
+        (5, "pos"),
+        (5.0, "pos"),
+        (Pleccative(5, "-"), "neg"),
+        (-5, "neg"),
+        (-5.0, "neg"),
+        (Pleccative(5, "|"), "plec"),
+    ],
+)
+def test_dict_lookup_by_pleccative_and_real(
+    key: Pleccative | int | float, expected: str
+) -> None:
+    """Dicts keyed by Pleccative should resolve both Pleccative and equal real keys."""
+    mapping: dict[Pleccative | int | float, str] = {
         Pleccative(5, "+"): "pos",
         Pleccative(5, "-"): "neg",
         Pleccative(5, "|"): "plec",
     }
-    assert mapping[5] == "pos"
-    assert mapping[Pleccative(5, "-")] == "neg"
-    assert mapping[Pleccative(5, "|")] == "plec"
-
-
-##############################################################################
-@pytest.mark.parametrize("n", [-1, -5, -2.5])
-def test_hashing_negative_real_consistency(n: int | float) -> None:
-    """Negative pleccatives equal negative reals so Python requires equal hashes."""
-    plec = Pleccative(abs(n), Sign.NEGATIVE)
-    assert plec == n
-    assert hash(plec) == hash(n)
-    assert len({plec, n}) == 1
-    mapping: dict[Any, str] = {plec: "value"}
-    assert mapping[n] == "value"
+    assert mapping[key] == expected
 
 
 ### test_construction_and_representation.py ends here
