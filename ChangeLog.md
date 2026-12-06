@@ -1,8 +1,8 @@
 # Pleccative ChangeLog
 
-## Unreleased
+## v0.0.2
 
-**Released: WiP**
+**Released: 2026-12-06**
 
 - Added `Sign` to the top-level "exports".
   ([#2](https://github.com/davep/pleccative/pull/2))
