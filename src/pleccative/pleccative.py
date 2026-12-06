@@ -110,6 +110,10 @@ class Pleccative:
                 the sign is invalid, or the string cannot be parsed as a
                 pleccative number.
         """
+        self._magnitude: float
+        """The non-negative distance from zero."""
+        self._sign: Sign
+        """The rotational sign of the number."""
         if isinstance(magnitude, str):
             if sign is not _UNSET:
                 raise TypeError(
@@ -117,9 +121,7 @@ class Pleccative:
                 )
             parsed_magnitude, resolved_sign = self._parse(magnitude)
             self._magnitude: float = parsed_magnitude
-            """The non-negative distance from zero."""
             self._sign: Sign = Sign.POSITIVE if self._magnitude == 0 else resolved_sign
-            """The rotational sign of the number."""
             return
 
         if sign is _UNSET:
