@@ -144,8 +144,7 @@ class Pleccative:
         Raises:
             ValueError: If the string is not a valid pleccative literal.
         """
-        text = value.strip()
-        if not text:
+        if not (text := value.strip()):
             raise ValueError(f"Invalid pleccative literal: {value!r}")
 
         if text[0] in ("+", "-", "|"):
