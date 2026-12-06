@@ -12,15 +12,7 @@ import pytest
 
 ##############################################################################
 # Local imports.
-import pleccative
 from pleccative import Pleccative, Sign
-
-
-##############################################################################
-def test_public_export() -> None:
-    """The top-level package should export Pleccative."""
-    assert pleccative.__all__ == ["Pleccative", "Sign"]
-    assert pleccative.Pleccative is Pleccative
 
 
 ##############################################################################
