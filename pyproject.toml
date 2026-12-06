@@ -37,6 +37,7 @@ dev = [
 ]
 docs = [
     "ghp-import>=2.1.0",
+    "mkdocstrings[python]>=1.0.8",
     "zensical>=0.1.0",
 ]
 test = [
