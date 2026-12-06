@@ -6,8 +6,7 @@ import pytest
 
 ##############################################################################
 # Local imports.
-from pleccative import Pleccative
-from pleccative.pleccative import Sign
+from pleccative import Pleccative, Sign
 
 ##############################################################################
 # Dyadic / exact-in-binary-float magnitudes so exact equality holds cleanly.

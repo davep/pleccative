@@ -10,8 +10,7 @@ import pytest
 
 ##############################################################################
 # Local imports.
-from pleccative import Pleccative
-from pleccative.pleccative import Sign
+from pleccative import Pleccative, Sign
 
 ##############################################################################
 UNSUPPORTED_OPERANDS: list[Any] = [True, False, "2", None, 1 + 2j, object()]
