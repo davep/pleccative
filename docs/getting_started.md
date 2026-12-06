@@ -48,11 +48,10 @@ Pleccative(0)      # 0
 
 ### From a magnitude and explicit sign
 
-Pass a non-negative magnitude together with a sign symbol (`"+"`, `"-"`, or `"|"`) or a `Sign` enum member from `pleccative.pleccative`:
+Pass a non-negative magnitude together with a sign symbol (`"+"`, `"-"`, or `"|"`) or a `Sign` enum member:
 
 ```python
-from pleccative import Pleccative
-from pleccative.pleccative import Sign
+from pleccative import Pleccative, Sign
 
 Pleccative(3, "+")              # +3
 Pleccative(3, "-")              # -3
