@@ -428,17 +428,21 @@ def test_hashing_basics_and_positive_real_consistency() -> None:
     assert hash(Pleccative(2.5, "+")) == hash(2.5)
     assert hash(Pleccative(4, "|")) == hash(Pleccative(4.0, Sign.PLECCATIVE))
 
-    values = {
-        Pleccative(0),
-        0,
-        Pleccative(5, "+"),
-        5,
-        Pleccative(5, "-"),
-        Pleccative(5, "|"),
-    }
-    assert len(values) == 4
+    assert (
+        len(
+            {
+                Pleccative(0),
+                0,
+                Pleccative(5, "+"),
+                5,
+                Pleccative(5, "-"),
+                Pleccative(5, "|"),
+            }
+        )
+        == 4
+    )
 
-    mapping: dict[Any, str] = {
+    mapping: dict[Pleccative | int, str] = {
         Pleccative(5, "+"): "pos",
         Pleccative(5, "-"): "neg",
         Pleccative(5, "|"): "plec",
