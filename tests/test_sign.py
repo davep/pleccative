@@ -10,7 +10,7 @@ import pytest
 
 ##############################################################################
 # Local imports.
-from pleccative.pleccative import Sign
+from pleccative import Sign
 
 
 ##############################################################################

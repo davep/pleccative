@@ -16,10 +16,10 @@ __licence__ = "MIT"
 
 ##############################################################################
 # Local imports.
-from .pleccative import Pleccative
+from .pleccative import Pleccative, Sign
 
 ##############################################################################
 # Module exports.
-__all__ = ["Pleccative"]
+__all__ = ["Pleccative", "Sign"]
 
 ### __init__.py ends here
