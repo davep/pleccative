@@ -15,6 +15,7 @@ fmt             := $(ruff) format
 mypy            := $(run) mypy
 coverage        := $(test) --cov-report html:$(reports)/html
 zensical        := $(run) zensical
+publish-docs    := $(run) ghp-import --no-jekyll --push
 spell           := $(run) codespell
 
 ##############################################################################
@@ -84,7 +85,7 @@ rtfm:                           # Locally read the library documentation
 
 .PHONY: publishdocs
 publishdocs:			# Set up the docs for publishing
-	$(zensical) gh-deploy
+	$(publish-docs) site/
 
 ##############################################################################
 # Package/publish.
