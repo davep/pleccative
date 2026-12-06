@@ -109,32 +109,27 @@ class Pleccative:
                 the sign is invalid, or the string cannot be parsed as a
                 pleccative number.
         """
-        self._magnitude: float
-        """The non-negative distance from zero."""
-        self._sign: Sign
-        """The rotational sign of the number."""
         if isinstance(magnitude, str):
             if sign is not _UNSET:
                 raise TypeError(
                     "Pleccative() can't take second arg if first is a string"
                 )
-            parsed_magnitude, resolved_sign = self._parse(magnitude)
-            self._magnitude = parsed_magnitude
-            self._sign = Sign.POSITIVE if self._magnitude == 0 else resolved_sign
-            return
+            resolved_magnitude, resolved_sign = self._parse(magnitude)
+        elif sign is _UNSET:
+            resolved_magnitude = abs(float(magnitude))
+            resolved_sign = Sign.NEGATIVE if magnitude < 0 else Sign.POSITIVE
+        else:
+            if magnitude < 0:
+                raise ValueError(
+                    "Magnitude must be non-negative when a sign is explicitly provided."
+                )
+            resolved_magnitude = abs(float(magnitude))
+            resolved_sign = Sign.from_value(sign)
 
-        if sign is _UNSET:
-            self._magnitude = abs(float(magnitude))
-            self._sign = Sign.NEGATIVE if magnitude < 0 else Sign.POSITIVE
-            return
-
-        if magnitude < 0:
-            raise ValueError(
-                "Magnitude must be non-negative when a sign is explicitly provided."
-            )
-        resolved_sign = Sign.from_value(sign)
-        self._magnitude = abs(float(magnitude))
-        self._sign = Sign.POSITIVE if self._magnitude == 0 else resolved_sign
+        self._magnitude: float = resolved_magnitude
+        """The non-negative distance from zero."""
+        self._sign: Sign = Sign.POSITIVE if self._magnitude == 0 else resolved_sign
+        """The rotational sign of the number."""
 
     @staticmethod
     def _parse(value: str) -> tuple[float, Sign]:
