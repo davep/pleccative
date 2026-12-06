@@ -16,7 +16,7 @@
         <link rel="prev" href="./..">
       
       
-        <link rel="next" href="../changelog/">
+        <link rel="next" href="../api/">
       
       
         
@@ -219,6 +219,22 @@
         
   
   Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api/" class="md-tabs__link">
+        
+  
+  API
 
       </a>
     </li>
@@ -624,6 +640,32 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../changelog/" class="md-nav__link">
         
   
@@ -966,9 +1008,8 @@
 <span class="n">Pleccative</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>      <span class="c1"># 0</span>
 </code></pre></div>
 <h3 id="from-a-magnitude-and-explicit-sign">From a magnitude and explicit sign</h3>
-<p>Pass a non-negative magnitude together with a sign symbol (<code>"+"</code>, <code>"-"</code>, or <code>"|"</code>) or a <code>Sign</code> enum member from <code>pleccative.pleccative</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pleccative</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pleccative</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pleccative.pleccative</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sign</span>
+<p>Pass a non-negative magnitude together with a sign symbol (<code>"+"</code>, <code>"-"</code>, or <code>"|"</code>) or a <code>Sign</code> enum member:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pleccative</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pleccative</span><span class="p">,</span> <span class="n">Sign</span>
 
 <span class="n">Pleccative</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"+"</span><span class="p">)</span>              <span class="c1"># +3</span>
 <span class="n">Pleccative</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span>              <span class="c1"># -3</span>
@@ -1235,13 +1276,13 @@
         
         
           
-          <a href="../changelog/" class="md-footer__link md-footer__link--next" aria-label="Next: Change Log">
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="Next: API">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Change Log
+                API
               </div>
             </div>
             <div class="md-footer__button md-icon">
