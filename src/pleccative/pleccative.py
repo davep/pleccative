@@ -62,13 +62,12 @@ class Sign(IntEnum):
         """
         if isinstance(value, Sign):
             return value
-        mapping: dict[str, Sign] = {
-            "+": cls.POSITIVE,
-            "-": cls.NEGATIVE,
-            "|": cls.PLECCATIVE,
-        }
         try:
-            return mapping[value]
+            return {
+                "+": cls.POSITIVE,
+                "-": cls.NEGATIVE,
+                "|": cls.PLECCATIVE,
+            }[value]
         except KeyError as error:
             raise ValueError(f"Unknown pleccative sign: {value!r}") from error
 
