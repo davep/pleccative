@@ -4,6 +4,7 @@
 # Python imports.
 import math
 import operator
+from collections.abc import Callable
 from typing import Any
 
 ##############################################################################
@@ -406,7 +407,7 @@ def test_inequality_with_non_matching_values(plec: Pleccative, other: Any) -> No
     "op",
     [operator.lt, operator.le, operator.gt, operator.ge],
 )
-def test_ordering_not_supported(op: Any) -> None:
+def test_ordering_not_supported(op: Callable[[Any, Any], bool]) -> None:
     """Pleccative numbers have no total order and should raise TypeError."""
     a = Pleccative(2, "+")
     b = Pleccative(3, "|")
