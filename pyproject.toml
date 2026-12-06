@@ -1,6 +1,6 @@
 [project]
 name = "pleccative"
-version = "0.0.1"
+version = "0.0.2"
 description = "A Python implementation of pleccative numbers"
 readme = "README.md"
 authors = [
