@@ -7,17 +7,20 @@ from __future__ import annotations
 ##############################################################################
 # Python imports.
 from enum import Enum, IntEnum
-from typing import Final, Self, overload
+from typing import Final, Literal, Self, overload
 
 
 ##############################################################################
 class _Unset(Enum):
     """Sentinel type for omitted optional arguments."""
 
-    TOKEN = 0
+    UNSET = "<UNSET>"
+    """A sentinel value indicating that an optional argument was not provided."""
 
 
-_UNSET: Final = _Unset.TOKEN
+##############################################################################
+_UNSET: Final[_Unset] = _Unset.UNSET
+"""A sentinel value indicating that an optional argument was not provided."""
 
 
 ##############################################################################
@@ -59,13 +62,12 @@ class Sign(IntEnum):
         """
         if isinstance(value, Sign):
             return value
-        mapping: dict[str, Sign] = {
-            "+": cls.POSITIVE,
-            "-": cls.NEGATIVE,
-            "|": cls.PLECCATIVE,
-        }
         try:
-            return mapping[value]
+            return {
+                "+": cls.POSITIVE,
+                "-": cls.NEGATIVE,
+                "|": cls.PLECCATIVE,
+            }[value]
         except KeyError as error:
             raise ValueError(f"Unknown pleccative sign: {value!r}") from error
 
@@ -87,7 +89,7 @@ class Pleccative:
     def __init__(
         self,
         magnitude: float | str = 0.0,
-        sign: Sign | str | _Unset = _UNSET,
+        sign: Sign | str | Literal[_Unset.UNSET] = _UNSET,
     ) -> None:
         """Initialise a pleccative number from a value, or a magnitude and sign.
 
@@ -112,25 +114,22 @@ class Pleccative:
                 raise TypeError(
                     "Pleccative() can't take second arg if first is a string"
                 )
-            parsed_magnitude, resolved_sign = self._parse(magnitude)
-            self._magnitude: float = parsed_magnitude
-            """The non-negative distance from zero."""
-            self._sign: Sign = Sign.POSITIVE if self._magnitude == 0 else resolved_sign
-            """The rotational sign of the number."""
-            return
+            resolved_magnitude, resolved_sign = self._parse(magnitude)
+        elif sign is _UNSET:
+            resolved_magnitude = abs(float(magnitude))
+            resolved_sign = Sign.NEGATIVE if magnitude < 0 else Sign.POSITIVE
+        else:
+            if magnitude < 0:
+                raise ValueError(
+                    "Magnitude must be non-negative when a sign is explicitly provided."
+                )
+            resolved_magnitude = abs(float(magnitude))
+            resolved_sign = Sign.from_value(sign)
 
-        if sign is _UNSET:
-            self._magnitude = abs(float(magnitude))
-            self._sign = Sign.NEGATIVE if magnitude < 0 else Sign.POSITIVE
-            return
-
-        if magnitude < 0:
-            raise ValueError(
-                "Magnitude must be non-negative when a sign is explicitly provided."
-            )
-        resolved_sign = Sign.from_value(sign)
-        self._magnitude = abs(float(magnitude))
-        self._sign = Sign.POSITIVE if self._magnitude == 0 else resolved_sign
+        self._magnitude: float = resolved_magnitude
+        """The non-negative distance from zero."""
+        self._sign: Sign = Sign.POSITIVE if self._magnitude == 0 else resolved_sign
+        """The rotational sign of the number."""
 
     @staticmethod
     def _parse(value: str) -> tuple[float, Sign]:
@@ -145,8 +144,7 @@ class Pleccative:
         Raises:
             ValueError: If the string is not a valid pleccative literal.
         """
-        text = value.strip()
-        if not text:
+        if not (text := value.strip()):
             raise ValueError(f"Invalid pleccative literal: {value!r}")
 
         if text[0] in ("+", "-", "|"):
