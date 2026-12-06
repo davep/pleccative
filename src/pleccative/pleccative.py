@@ -120,8 +120,8 @@ class Pleccative:
                     "Pleccative() can't take second arg if first is a string"
                 )
             parsed_magnitude, resolved_sign = self._parse(magnitude)
-            self._magnitude: float = parsed_magnitude
-            self._sign: Sign = Sign.POSITIVE if self._magnitude == 0 else resolved_sign
+            self._magnitude = parsed_magnitude
+            self._sign = Sign.POSITIVE if self._magnitude == 0 else resolved_sign
             return
 
         if sign is _UNSET:
