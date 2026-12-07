@@ -73,8 +73,8 @@ class Sign(IntEnum):
                 "-": cls.NEGATIVE,
                 "|": cls.PLECCATIVE,
             }[value]
-        except KeyError as error:
-            raise ValueError(f"Unknown pleccative sign: {value!r}") from error
+        except KeyError:
+            raise ValueError(f"Unknown pleccative sign: {value!r}") from None
 
 
 ##############################################################################
