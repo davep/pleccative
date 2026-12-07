@@ -1,5 +1,11 @@
 # Pleccative ChangeLog
 
+## v0.1.0
+
+**Released: 2026-12-07**
+
+- Various bits of internal tidying and bumped to "beta" status.
+
 ## v0.0.2
 
 **Released: 2026-12-06**
