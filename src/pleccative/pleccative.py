@@ -232,15 +232,19 @@ class Pleccative:
 
     def __neg__(self) -> Self:
         """Multiply by -1 (rotating sign by 120 degrees)."""
-        if self._magnitude == 0.0:
-            return type(self)(0.0, Sign.POSITIVE)
-        return type(self)(self._magnitude, self._sign.rotate(Sign.NEGATIVE))
+        return (
+            type(self)(0.0, Sign.POSITIVE)
+            if self._magnitude == 0.0
+            else type(self)(self._magnitude, self._sign.rotate(Sign.NEGATIVE))
+        )
 
     def __invert__(self) -> Self:
         """Multiply by |1 (rotating sign by 240 degrees)."""
-        if self._magnitude == 0.0:
-            return type(self)(0.0, Sign.POSITIVE)
-        return type(self)(self._magnitude, self._sign.rotate(Sign.PLECCATIVE))
+        return (
+            type(self)(0.0, Sign.POSITIVE)
+            if self._magnitude == 0.0
+            else type(self)(self._magnitude, self._sign.rotate(Sign.PLECCATIVE))
+        )
 
     def __add__(self, other: Pleccative | int | float) -> Self:
         """Combine two pleccative numbers via pairwise cancellation."""
