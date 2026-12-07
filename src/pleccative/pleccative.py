@@ -24,6 +24,11 @@ _UNSET: Final[_Unset] = _Unset.UNSET
 
 
 ##############################################################################
+_SYMBOLS: Final[tuple[str, str, str]] = ("+", "-", "|")
+"""The set of valid pleccative sign symbols."""
+
+
+##############################################################################
 class Sign(IntEnum):
     """Represents the three signs in a pleccative number system."""
 
@@ -37,7 +42,7 @@ class Sign(IntEnum):
     @property
     def symbol(self) -> str:
         """The display symbol for the sign."""
-        return ("+", "-", "|")[self]
+        return _SYMBOLS[self]
 
     def rotate(self, steps: int) -> Self:
         """Rotate this sign by a given number of 120-degree steps modulo 3.
@@ -147,18 +152,14 @@ class Pleccative:
         if not (text := value.strip()):
             raise ValueError(f"Invalid pleccative literal: {value!r}")
 
-        if text[0] in ("+", "-", "|"):
+        if text[0] in _SYMBOLS:
             sign = Sign.from_value(text[0])
             number_text = text[1:]
         else:
             sign = Sign.POSITIVE
             number_text = text
 
-        if (
-            not number_text
-            or number_text[0].isspace()
-            or number_text[0] in ("+", "-", "|")
-        ):
+        if not number_text or number_text[0].isspace() or number_text[0] in _SYMBOLS:
             raise ValueError(f"Invalid pleccative literal: {value!r}")
 
         try:
