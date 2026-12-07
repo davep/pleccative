@@ -24,6 +24,11 @@ _UNSET: Final[_Unset] = _Unset.UNSET
 
 
 ##############################################################################
+_SYMBOLS: Final[tuple[str, str, str]] = ("+", "-", "|")
+"""The set of valid pleccative sign symbols."""
+
+
+##############################################################################
 class Sign(IntEnum):
     """Represents the three signs in a pleccative number system."""
 
@@ -37,28 +42,31 @@ class Sign(IntEnum):
     @property
     def symbol(self) -> str:
         """The display symbol for the sign."""
-        return ("+", "-", "|")[self]
+        return _SYMBOLS[self]
 
-    def rotate(self, steps: int) -> Sign:
+    def rotate(self, steps: int) -> Self:
         """Rotate this sign by a given number of 120-degree steps modulo 3.
 
         Args:
             steps: The number of 120-degree steps to rotate the sign.
 
         Returns:
-            The new `Sign` after rotation.
+            The new [`Sign`][pleccative.Sign] after rotation.
         """
-        return Sign((int(self) + steps) % 3)
+        return type(self)((int(self) + steps) % 3)
 
     @classmethod
     def from_value(cls, value: Sign | str) -> Sign:
         """Resolve a `Sign` enum member or symbol string.
 
         Args:
-            value: A `Sign` enum member or a string representing the sign.
+            value: A [`Sign`][pleccative.Sign] or a string representing the sign.
 
         Returns:
-            The corresponding `Sign` enum member.
+            The corresponding [`Sign`][pleccative.Sign].
+
+        Raises:
+            ValueError: If the input is not a valid [`Sign`][pleccative.Sign] or symbol string.
         """
         if isinstance(value, Sign):
             return value
@@ -68,13 +76,13 @@ class Sign(IntEnum):
                 "-": cls.NEGATIVE,
                 "|": cls.PLECCATIVE,
             }[value]
-        except KeyError as error:
-            raise ValueError(f"Unknown pleccative sign: {value!r}") from error
+        except KeyError:
+            raise ValueError(f"Unknown pleccative sign: {value!r}") from None
 
 
 ##############################################################################
 class Pleccative:
-    """Represents a pleccative number with an interface modelled on Python's complex."""
+    """Represents a pleccative number."""
 
     __slots__ = ("_magnitude", "_sign")
 
@@ -147,18 +155,14 @@ class Pleccative:
         if not (text := value.strip()):
             raise ValueError(f"Invalid pleccative literal: {value!r}")
 
-        if text[0] in ("+", "-", "|"):
+        if text[0] in _SYMBOLS:
             sign = Sign.from_value(text[0])
             number_text = text[1:]
         else:
             sign = Sign.POSITIVE
             number_text = text
 
-        if (
-            not number_text
-            or number_text[0].isspace()
-            or number_text[0] in ("+", "-", "|")
-        ):
+        if not number_text or number_text[0].isspace() or number_text[0] in _SYMBOLS:
             raise ValueError(f"Invalid pleccative literal: {value!r}")
 
         try:
@@ -183,11 +187,11 @@ class Pleccative:
         """Convert real numbers into Pleccative instances.
 
         Args:
-            value: A `Pleccative` instance or a real number.
+            value: A [`Pleccative`](pleccative.Pleccative) instance or a real number.
 
         Returns:
-            A `Pleccative` instance corresponding to the input value or
-            `None` if the input type is unsupported.
+            A [`Pleccative`](pleccative.Pleccative) instance corresponding to the input value or
+            [`None`][None] if the input type is unsupported.
         """
         if isinstance(value, cls):
             return value
@@ -231,17 +235,21 @@ class Pleccative:
 
     def __neg__(self) -> Self:
         """Multiply by -1 (rotating sign by 120 degrees)."""
-        if self._magnitude == 0.0:
-            return type(self)(0.0, Sign.POSITIVE)
-        return type(self)(self._magnitude, self._sign.rotate(Sign.NEGATIVE))
+        return (
+            type(self)(0.0, Sign.POSITIVE)
+            if self._magnitude == 0.0
+            else type(self)(self._magnitude, self._sign.rotate(Sign.NEGATIVE))
+        )
 
     def __invert__(self) -> Self:
         """Multiply by |1 (rotating sign by 240 degrees)."""
-        if self._magnitude == 0.0:
-            return type(self)(0.0, Sign.POSITIVE)
-        return type(self)(self._magnitude, self._sign.rotate(Sign.PLECCATIVE))
+        return (
+            type(self)(0.0, Sign.POSITIVE)
+            if self._magnitude == 0.0
+            else type(self)(self._magnitude, self._sign.rotate(Sign.PLECCATIVE))
+        )
 
-    def __add__(self, other: Pleccative | int | float) -> Pleccative:
+    def __add__(self, other: Pleccative | int | float) -> Self:
         """Combine two pleccative numbers via pairwise cancellation."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
@@ -250,111 +258,101 @@ class Pleccative:
         if right._magnitude == 0.0:
             return +self
         if self._sign == right._sign:
-            return Pleccative(self._magnitude + right._magnitude, self._sign)
+            return type(self)(self._magnitude + right._magnitude, self._sign)
         if self._magnitude == right._magnitude:
-            return Pleccative(0.0, Sign.POSITIVE)
+            return type(self)(0.0, Sign.POSITIVE)
         if self._magnitude > right._magnitude:
-            return Pleccative(self._magnitude - right._magnitude, self._sign)
-        return Pleccative(right._magnitude - self._magnitude, right._sign)
+            return type(self)(self._magnitude - right._magnitude, self._sign)
+        return type(self)(right._magnitude - self._magnitude, right._sign)
 
-    def __radd__(self, other: int | float) -> Pleccative:
+    def __radd__(self, other: int | float) -> Self:
         """Support left-hand addition with real numbers."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         return right + self
 
-    def __sub__(self, other: Pleccative | int | float) -> Pleccative:
+    def __sub__(self, other: Pleccative | int | float) -> Self:
         """Subtract by adding the rotated right operand (a - b == a + (-b))."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         return self + (-right)
 
-    def __rsub__(self, other: int | float) -> Pleccative:
+    def __rsub__(self, other: int | float) -> Self:
         """Support left-hand subtraction with real numbers."""
         if (left := self._coerce(other)) is None:
             return NotImplemented
         return left - self
 
-    def __or__(self, other: Pleccative | int | float) -> Pleccative:
+    def __or__(self, other: Pleccative | int | float) -> Self:
         """Combine using binary | (a | b == a + (~b))."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         return self + (~right)
 
-    def __ror__(self, other: int | float) -> Pleccative:
+    def __ror__(self, other: int | float) -> Self:
         """Support left-hand | with real numbers."""
         if (left := self._coerce(other)) is None:
             return NotImplemented
         return left | self
 
-    def __mul__(self, other: Pleccative | int | float) -> Pleccative:
+    def __mul__(self, other: Pleccative | int | float) -> Self:
         """Multiply magnitudes and add rotational signs modulo 3."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         if self._magnitude == 0.0 or right._magnitude == 0.0:
-            return Pleccative(0.0, Sign.POSITIVE)
-        return Pleccative(
+            return type(self)(0.0, Sign.POSITIVE)
+        return type(self)(
             self._magnitude * right._magnitude,
             self._sign.rotate(right._sign),
         )
 
-    def __rmul__(self, other: int | float) -> Pleccative:
+    def __rmul__(self, other: int | float) -> Self:
         """Support left-hand multiplication with real numbers."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         return right * self
 
-    def __truediv__(self, other: Pleccative | int | float) -> Pleccative:
+    def __truediv__(self, other: Pleccative | int | float) -> Self:
         """Divide magnitudes and subtract rotational signs modulo 3."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         if right._magnitude == 0.0:
             raise ZeroDivisionError("pleccative division by zero")
         if self._magnitude == 0.0:
-            return Pleccative(0.0, Sign.POSITIVE)
-        return Pleccative(
+            return type(self)(0.0, Sign.POSITIVE)
+        return type(self)(
             self._magnitude / right._magnitude,
             self._sign.rotate(-int(right._sign)),
         )
 
-    def __rtruediv__(self, other: int | float) -> Pleccative:
+    def __rtruediv__(self, other: int | float) -> Self:
         """Support left-hand division with real numbers."""
         if (left := self._coerce(other)) is None:
             return NotImplemented
         return left / self
 
-    def __pow__(self, exponent: int) -> Pleccative:
+    def __pow__(self, exponent: int) -> Self:
         """Raise a pleccative number to an integer power."""
         if not isinstance(exponent, int) or isinstance(exponent, bool):
             return NotImplemented
         if exponent == 0:
-            return Pleccative(1.0, Sign.POSITIVE)
+            return type(self)(1.0, Sign.POSITIVE)
         if self._magnitude == 0.0:
             if exponent < 0:
                 raise ZeroDivisionError("0.0 cannot be raised to a negative power")
-            return Pleccative(0.0, Sign.POSITIVE)
-        return Pleccative(
+            return type(self)(0.0, Sign.POSITIVE)
+        return type(self)(
             self._magnitude**exponent,
             Sign((int(self._sign) * exponent) % 3),
         )
 
     def __repr__(self) -> str:
         """Return a representation matching the meme's explicit three-sign notation."""
-        if self._magnitude == 0.0:
-            return "0"
-        formatted = (
-            int(self._magnitude) if self._magnitude.is_integer() else self._magnitude
+        return (
+            "0"
+            if self._magnitude == 0
+            else f"{self._sign.symbol}{int(self._magnitude) if self._magnitude.is_integer() else self._magnitude}"
         )
-        return f"{self._sign.symbol}{formatted}"
-
-    def __str__(self) -> str:
-        """Format the number using +, -, or | sign prefixes."""
-        if self._magnitude == 0.0:
-            return "0"
-        formatted = (
-            int(self._magnitude) if self._magnitude.is_integer() else self._magnitude
-        )
-        return f"{self._sign.symbol}{formatted}"
 
 
 ### pleccative.py ends here
