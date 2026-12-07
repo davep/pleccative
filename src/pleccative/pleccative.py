@@ -241,7 +241,7 @@ class Pleccative:
             return type(self)(0.0, Sign.POSITIVE)
         return type(self)(self._magnitude, self._sign.rotate(Sign.PLECCATIVE))
 
-    def __add__(self, other: Pleccative | int | float) -> Pleccative:
+    def __add__(self, other: Pleccative | int | float) -> Self:
         """Combine two pleccative numbers via pairwise cancellation."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
@@ -250,90 +250,90 @@ class Pleccative:
         if right._magnitude == 0.0:
             return +self
         if self._sign == right._sign:
-            return Pleccative(self._magnitude + right._magnitude, self._sign)
+            return type(self)(self._magnitude + right._magnitude, self._sign)
         if self._magnitude == right._magnitude:
-            return Pleccative(0.0, Sign.POSITIVE)
+            return type(self)(0.0, Sign.POSITIVE)
         if self._magnitude > right._magnitude:
-            return Pleccative(self._magnitude - right._magnitude, self._sign)
-        return Pleccative(right._magnitude - self._magnitude, right._sign)
+            return type(self)(self._magnitude - right._magnitude, self._sign)
+        return type(self)(right._magnitude - self._magnitude, right._sign)
 
-    def __radd__(self, other: int | float) -> Pleccative:
+    def __radd__(self, other: int | float) -> Self:
         """Support left-hand addition with real numbers."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         return right + self
 
-    def __sub__(self, other: Pleccative | int | float) -> Pleccative:
+    def __sub__(self, other: Pleccative | int | float) -> Self:
         """Subtract by adding the rotated right operand (a - b == a + (-b))."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         return self + (-right)
 
-    def __rsub__(self, other: int | float) -> Pleccative:
+    def __rsub__(self, other: int | float) -> Self:
         """Support left-hand subtraction with real numbers."""
         if (left := self._coerce(other)) is None:
             return NotImplemented
         return left - self
 
-    def __or__(self, other: Pleccative | int | float) -> Pleccative:
+    def __or__(self, other: Pleccative | int | float) -> Self:
         """Combine using binary | (a | b == a + (~b))."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         return self + (~right)
 
-    def __ror__(self, other: int | float) -> Pleccative:
+    def __ror__(self, other: int | float) -> Self:
         """Support left-hand | with real numbers."""
         if (left := self._coerce(other)) is None:
             return NotImplemented
         return left | self
 
-    def __mul__(self, other: Pleccative | int | float) -> Pleccative:
+    def __mul__(self, other: Pleccative | int | float) -> Self:
         """Multiply magnitudes and add rotational signs modulo 3."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         if self._magnitude == 0.0 or right._magnitude == 0.0:
-            return Pleccative(0.0, Sign.POSITIVE)
-        return Pleccative(
+            return type(self)(0.0, Sign.POSITIVE)
+        return type(self)(
             self._magnitude * right._magnitude,
             self._sign.rotate(right._sign),
         )
 
-    def __rmul__(self, other: int | float) -> Pleccative:
+    def __rmul__(self, other: int | float) -> Self:
         """Support left-hand multiplication with real numbers."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         return right * self
 
-    def __truediv__(self, other: Pleccative | int | float) -> Pleccative:
+    def __truediv__(self, other: Pleccative | int | float) -> Self:
         """Divide magnitudes and subtract rotational signs modulo 3."""
         if (right := self._coerce(other)) is None:
             return NotImplemented
         if right._magnitude == 0.0:
             raise ZeroDivisionError("pleccative division by zero")
         if self._magnitude == 0.0:
-            return Pleccative(0.0, Sign.POSITIVE)
-        return Pleccative(
+            return type(self)(0.0, Sign.POSITIVE)
+        return type(self)(
             self._magnitude / right._magnitude,
             self._sign.rotate(-int(right._sign)),
         )
 
-    def __rtruediv__(self, other: int | float) -> Pleccative:
+    def __rtruediv__(self, other: int | float) -> Self:
         """Support left-hand division with real numbers."""
         if (left := self._coerce(other)) is None:
             return NotImplemented
         return left / self
 
-    def __pow__(self, exponent: int) -> Pleccative:
+    def __pow__(self, exponent: int) -> Self:
         """Raise a pleccative number to an integer power."""
         if not isinstance(exponent, int) or isinstance(exponent, bool):
             return NotImplemented
         if exponent == 0:
-            return Pleccative(1.0, Sign.POSITIVE)
+            return type(self)(1.0, Sign.POSITIVE)
         if self._magnitude == 0.0:
             if exponent < 0:
                 raise ZeroDivisionError("0.0 cannot be raised to a negative power")
-            return Pleccative(0.0, Sign.POSITIVE)
-        return Pleccative(
+            return type(self)(0.0, Sign.POSITIVE)
+        return type(self)(
             self._magnitude**exponent,
             Sign((int(self._sign) * exponent) % 3),
         )
