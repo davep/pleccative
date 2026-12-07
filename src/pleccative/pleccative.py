@@ -340,21 +340,11 @@ class Pleccative:
 
     def __repr__(self) -> str:
         """Return a representation matching the meme's explicit three-sign notation."""
-        if self._magnitude == 0.0:
-            return "0"
-        formatted = (
-            int(self._magnitude) if self._magnitude.is_integer() else self._magnitude
+        return (
+            "0"
+            if self._magnitude == 0
+            else f"{self._sign.symbol}{int(self._magnitude) if self._magnitude.is_integer() else self._magnitude}"
         )
-        return f"{self._sign.symbol}{formatted}"
-
-    def __str__(self) -> str:
-        """Format the number using +, -, or | sign prefixes."""
-        if self._magnitude == 0.0:
-            return "0"
-        formatted = (
-            int(self._magnitude) if self._magnitude.is_integer() else self._magnitude
-        )
-        return f"{self._sign.symbol}{formatted}"
 
 
 ### pleccative.py ends here
