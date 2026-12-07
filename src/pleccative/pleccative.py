@@ -39,7 +39,7 @@ class Sign(IntEnum):
         """The display symbol for the sign."""
         return ("+", "-", "|")[self]
 
-    def rotate(self, steps: int) -> Sign:
+    def rotate(self, steps: int) -> Self:
         """Rotate this sign by a given number of 120-degree steps modulo 3.
 
         Args:
@@ -48,7 +48,7 @@ class Sign(IntEnum):
         Returns:
             The new `Sign` after rotation.
         """
-        return Sign((int(self) + steps) % 3)
+        return type(self)((int(self) + steps) % 3)
 
     @classmethod
     def from_value(cls, value: Sign | str) -> Sign:
