@@ -51,7 +51,7 @@ class Sign(IntEnum):
             steps: The number of 120-degree steps to rotate the sign.
 
         Returns:
-            The new `Sign` after rotation.
+            The new [`Sign`][pleccative.Sign] after rotation.
         """
         return type(self)((int(self) + steps) % 3)
 
@@ -60,10 +60,13 @@ class Sign(IntEnum):
         """Resolve a `Sign` enum member or symbol string.
 
         Args:
-            value: A `Sign` enum member or a string representing the sign.
+            value: A [`Sign`][pleccative.Sign] or a string representing the sign.
 
         Returns:
-            The corresponding `Sign` enum member.
+            The corresponding [`Sign`][pleccative.Sign].
+
+        Raises:
+            ValueError: If the input is not a valid [`Sign`][pleccative.Sign] or symbol string.
         """
         if isinstance(value, Sign):
             return value
@@ -79,7 +82,7 @@ class Sign(IntEnum):
 
 ##############################################################################
 class Pleccative:
-    """Represents a pleccative number with an interface modelled on Python's complex."""
+    """Represents a pleccative number."""
 
     __slots__ = ("_magnitude", "_sign")
 
@@ -184,11 +187,11 @@ class Pleccative:
         """Convert real numbers into Pleccative instances.
 
         Args:
-            value: A `Pleccative` instance or a real number.
+            value: A [`Pleccative`](pleccative.Pleccative) instance or a real number.
 
         Returns:
-            A `Pleccative` instance corresponding to the input value or
-            `None` if the input type is unsupported.
+            A [`Pleccative`](pleccative.Pleccative) instance corresponding to the input value or
+            [`None`][None] if the input type is unsupported.
         """
         if isinstance(value, cls):
             return value
