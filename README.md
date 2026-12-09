@@ -6,7 +6,7 @@ A zero-dependency Python implementation of **pleccative numbers**, modelled afte
 
 Pleccative numbers are an internet maths meme that asks what happens if you add a third sign—**pleccative** (`|`)—alongside positive (`+`) and negative (`-`), turning the usual two-way number line into a three-way fork radiating from zero at 120° intervals.
 
-The meme originated on 2 December 2026 with a viral post on [X](https://x.com/kittenfacerb) by **Snowval (`@kittenfacerb`)** announcing *"i made a third type of number"*, before spreading across [r/mathmemes](https://www.reddit.com/r/mathmemes/), [r/mathematics](https://www.reddit.com/r/mathematics/), and [Lessons in Meme Culture](https://www.youtube.com/@LessonsInMemeCulture) (*"They Invented A Third Number"*).
+The meme originated on 1 December 2026 with a [viral post](https://x.com/kittenfacerb/status/2127567883794628648) on [X](https://x.com/kittenfacerb) by **Snowval (`@kittenfacerb`)** announcing *"i made a third type of number"*, before spreading across [r/mathmemes](https://www.reddit.com/r/mathmemes/), [r/mathematics](https://www.reddit.com/r/mathematics/), and [Lessons in Meme Culture](https://www.youtube.com/@LessonsInMemeCulture) (*"They Invented A Third Number"*).
 
 Because it's a meme rather than real mathematics, there's no single official textbook definition. This library implements a clean, consistent three-way system with 120° sign rotations for multiplication and cancellation for addition.
 
