@@ -18,7 +18,7 @@ Zero sits right in the middle and is shared by all three (`0`).
 
 ## Where did this come from?
 
-The meme kicked off on 2 December 2026 with a viral post on [X](https://x.com/kittenfacerb) by **Snowval (`@kittenfacerb`)** declaring *"i made a third type of number"* alongside a three-way number line introducing `|1`, `|2`, `|3`, and so on.
+The meme kicked off on 1 December 2026 with a [viral post](https://x.com/kittenfacerb/status/2127567883794628648) on [X](https://x.com/kittenfacerb) by **Snowval (`@kittenfacerb`)** declaring *"i made a third type of number"* alongside a three-way number line introducing `|1`, `|2`, `|3`, and so on.
 
 In classic internet fashion, communities such as [r/mathmemes](https://www.reddit.com/r/mathmemes/) and [r/mathematics](https://www.reddit.com/r/mathematics/) immediately ran with the joke, trying to hammer out working arithmetic rules for a completely made-up number system, and [Lessons in Meme Culture](https://www.youtube.com/@LessonsInMemeCulture) covered the phenomenon in *"They Invented A Third Number"*.
 
